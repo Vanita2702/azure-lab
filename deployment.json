@@ -1,0 +1,194 @@
+{
+  "id": "/subscriptions/13c309c2-8c8f-4f26-9f8e-7401c0cb40a4/resourceGroups/rg-demo-az/providers/Microsoft.Resources/deployments/Microsoft.Template-20260522082048",
+  "name": "Microsoft.Template-20260522082048",
+  "type": "Microsoft.Resources/deployments",
+  "properties": {
+    "templateLink": {
+      "uri": "https://raw.githubusercontent.com/Azure/azure-quickstart-templates/master/quickstarts/microsoft.compute/vm-simple-windows/azuredeploy.json",
+      "contentVersion": "1.0.0.0"
+    },
+    "templateHash": "12663107838375185734",
+    "parameters": {
+      "adminUsername": {
+        "type": "String",
+        "value": "azureuser"
+      },
+      "adminPassword": {
+        "type": "SecureString"
+      },
+      "dnsLabelPrefix": {
+        "type": "String",
+        "value": "simple-vm-l3iurt7b5ucca"
+      },
+      "publicIpName": {
+        "type": "String",
+        "value": "myPublicIP"
+      },
+      "publicIPAllocationMethod": {
+        "type": "String",
+        "value": "Static"
+      },
+      "publicIpSku": {
+        "type": "String",
+        "value": "Standard"
+      },
+      "osVersion": {
+        "type": "String",
+        "value": "2022-datacenter-azure-edition"
+      },
+      "vmSize": {
+        "type": "String",
+        "value": "Standard_D2s_v5"
+      },
+      "location": {
+        "type": "String",
+        "value": "central india"
+      },
+      "vmName": {
+        "type": "String",
+        "value": "simple-Windows- VM"
+      },
+      "securityType": {
+        "type": "String",
+        "value": "TrustedLaunch"
+      }
+    },
+    "mode": "Incremental",
+    "debugSetting": {
+      "detailLevel": "None"
+    },
+    "provisioningState": "Running",
+    "timestamp": "2026-05-22T02:50:53.5829369Z",
+    "duration": "PT1M13.8589952S",
+    "correlationId": "aa57ddd9-6154-441c-9444-15a3021de6d7",
+    "providers": [
+      {
+        "namespace": "Microsoft.Storage",
+        "resourceTypes": [
+          {
+            "resourceType": "storageAccounts",
+            "locations": [
+              "centralindia"
+            ]
+          }
+        ]
+      },
+      {
+        "namespace": "Microsoft.Network",
+        "resourceTypes": [
+          {
+            "resourceType": "publicIPAddresses",
+            "locations": [
+              "centralindia"
+            ]
+          },
+          {
+            "resourceType": "networkSecurityGroups",
+            "locations": [
+              "centralindia"
+            ]
+          },
+          {
+            "resourceType": "virtualNetworks",
+            "locations": [
+              "centralindia"
+            ]
+          },
+          {
+            "resourceType": "networkInterfaces",
+            "locations": [
+              "centralindia"
+            ]
+          }
+        ]
+      },
+      {
+        "namespace": "Microsoft.Compute",
+        "resourceTypes": [
+          {
+            "resourceType": "virtualMachines",
+            "locations": [
+              "centralindia"
+            ]
+          },
+          {
+            "resourceType": "virtualMachines/extensions",
+            "locations": [
+              "centralindia"
+            ]
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "dependsOn": [
+          {
+            "id": "/subscriptions/13c309c2-8c8f-4f26-9f8e-7401c0cb40a4/resourceGroups/rg-demo-az/providers/Microsoft.Network/networkSecurityGroups/default-NSG",
+            "resourceType": "Microsoft.Network/networkSecurityGroups",
+            "resourceName": "default-NSG"
+          }
+        ],
+        "id": "/subscriptions/13c309c2-8c8f-4f26-9f8e-7401c0cb40a4/resourceGroups/rg-demo-az/providers/Microsoft.Network/virtualNetworks/MyVNET",
+        "resourceType": "Microsoft.Network/virtualNetworks",
+        "resourceName": "MyVNET"
+      },
+      {
+        "dependsOn": [
+          {
+            "id": "/subscriptions/13c309c2-8c8f-4f26-9f8e-7401c0cb40a4/resourceGroups/rg-demo-az/providers/Microsoft.Network/publicIPAddresses/myPublicIP",
+            "resourceType": "Microsoft.Network/publicIPAddresses",
+            "resourceName": "myPublicIP"
+          },
+          {
+            "id": "/subscriptions/13c309c2-8c8f-4f26-9f8e-7401c0cb40a4/resourceGroups/rg-demo-az/providers/Microsoft.Network/virtualNetworks/MyVNET",
+            "resourceType": "Microsoft.Network/virtualNetworks",
+            "resourceName": "MyVNET"
+          }
+        ],
+        "id": "/subscriptions/13c309c2-8c8f-4f26-9f8e-7401c0cb40a4/resourceGroups/rg-demo-az/providers/Microsoft.Network/networkInterfaces/myVMNic",
+        "resourceType": "Microsoft.Network/networkInterfaces",
+        "resourceName": "myVMNic"
+      },
+      {
+        "dependsOn": [
+          {
+            "id": "/subscriptions/13c309c2-8c8f-4f26-9f8e-7401c0cb40a4/resourceGroups/rg-demo-az/providers/Microsoft.Network/networkInterfaces/myVMNic",
+            "resourceType": "Microsoft.Network/networkInterfaces",
+            "resourceName": "myVMNic"
+          },
+          {
+            "id": "/subscriptions/13c309c2-8c8f-4f26-9f8e-7401c0cb40a4/resourceGroups/rg-demo-az/providers/Microsoft.Storage/storageAccounts/bootdiagsykm4s6yum564u",
+            "resourceType": "Microsoft.Storage/storageAccounts",
+            "resourceName": "bootdiagsykm4s6yum564u"
+          },
+          {
+            "id": "/subscriptions/13c309c2-8c8f-4f26-9f8e-7401c0cb40a4/resourceGroups/rg-demo-az/providers/Microsoft.Storage/storageAccounts/bootdiagsykm4s6yum564u",
+            "resourceType": "Microsoft.Storage/storageAccounts",
+            "resourceName": "bootdiagsykm4s6yum564u",
+            "apiVersion": "2022-05-01"
+          }
+        ],
+        "id": "/subscriptions/13c309c2-8c8f-4f26-9f8e-7401c0cb40a4/resourceGroups/rg-demo-az/providers/Microsoft.Compute/virtualMachines/simple-vm",
+        "resourceType": "Microsoft.Compute/virtualMachines",
+        "resourceName": "simple-vm"
+      },
+      {
+        "dependsOn": [
+          {
+            "id": "/subscriptions/13c309c2-8c8f-4f26-9f8e-7401c0cb40a4/resourceGroups/rg-demo-az/providers/Microsoft.Compute/virtualMachines/simple-vm",
+            "resourceType": "Microsoft.Compute/virtualMachines",
+            "resourceName": "simple-vm"
+          }
+        ],
+        "id": "/subscriptions/13c309c2-8c8f-4f26-9f8e-7401c0cb40a4/resourceGroups/rg-demo-az/providers/Microsoft.Compute/virtualMachines/simple-vm/extensions/GuestAttestation",
+        "resourceType": "Microsoft.Compute/virtualMachines/extensions",
+        "resourceName": "simple-windows-vm/GuestAttestation"
+      }
+    ],
+    "validationLevel": "Template"
+  },
+  "tags": {
+    "marketplaceItemId": "Microsoft.Template"
+  }
+}
